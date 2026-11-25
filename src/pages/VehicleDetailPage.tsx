@@ -67,6 +67,7 @@ export default function VehicleDetailPage() {
                       aspect="aspect-[16/9]"
                       intervalMs={4500}
                       fit="contain"
+                      showThumbnails
                     />
                   );
                 })()}

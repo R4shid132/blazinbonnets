@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { ChevronLeft, ChevronRight, Play } from 'lucide-react';
-import { motion, AnimatePresence } from 'framer-motion';
+import { motion, AnimatePresence, useReducedMotion } from 'framer-motion';
+import { Button } from '@/components/ui/button';
 
 interface MediaItem {
   type: 'image' | 'video';
@@ -35,46 +36,41 @@ export default function MediaCarousel({
   const [isHover, setIsHover] = useState(false);
   const timer = useRef<number | null>(null);
 
+  const reducedMotion = useReducedMotion();
   const total = items.length;
-  const current = items[index];
+  const safeIndex = index < total ? index : 0;
+  const current = items[safeIndex];
 
   useEffect(() => {
-    if (!autoPlay || total <= 1 || isHover || current?.type === 'video') return;
+    if (!autoPlay || reducedMotion || total <= 1 || isHover || current?.type === 'video') return;
     timer.current = window.setTimeout(() => {
       setIndex(i => (i + 1) % total);
     }, intervalMs);
     return () => {
       if (timer.current) window.clearTimeout(timer.current);
     };
-  }, [index, autoPlay, total, isHover, intervalMs, current]);
+  }, [index, autoPlay, total, isHover, intervalMs, current, reducedMotion]);
 
-  if (total === 0) return null;
+  if (!current) return null;
 
   const go = (dir: number) => setIndex(i => (i + dir + total) % total);
 
   return (
+    <div className="w-full min-w-0">
     <div
-      className={`relative ${aspect} w-full overflow-hidden ${rounded} bg-black group/carousel`}
+      className={`relative ${aspect} w-full overflow-hidden ${rounded} bg-background group/carousel`}
       onMouseEnter={() => setIsHover(true)}
       onMouseLeave={() => setIsHover(false)}
     >
       <AnimatePresence mode="wait">
         <motion.div
           key={index}
-          initial={{ opacity: 0, scale: 1.04 }}
+          initial={{ opacity: 0 }}
           animate={{ opacity: 1, scale: 1 }}
-          exit={{ opacity: 0, scale: 0.98 }}
-          transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
+          exit={{ opacity: 0 }}
+          transition={{ duration: reducedMotion ? 0 : 0.45, ease: [0.22, 1, 0.36, 1] }}
           className="absolute inset-0"
         >
-          {fit === 'contain' && current.type === 'image' && (
-            <img
-              src={current.src}
-              alt=""
-              aria-hidden
-              className="absolute inset-0 w-full h-full object-cover scale-110 blur-2xl opacity-60"
-            />
-          )}
           {current.type === 'video' ? (
             <video
               src={current.src}
@@ -82,13 +78,13 @@ export default function MediaCarousel({
               controls
               playsInline
               preload="metadata"
-              className={`relative w-full h-full ${fit === 'contain' ? 'object-contain' : 'object-cover'} bg-black`}
+              className={`relative w-full h-full ${fit === 'contain' ? 'object-contain' : 'object-cover'} bg-background`}
             />
           ) : (
             <img
               src={current.src}
               alt={`${alt} – photo ${index + 1}`}
-              loading="lazy"
+              loading={safeIndex === 0 ? "eager" : "lazy"}
               decoding="async"
               className={`relative w-full h-full ${fit === 'contain' ? 'object-contain' : 'object-cover'}`}
             />
@@ -96,8 +92,6 @@ export default function MediaCarousel({
         </motion.div>
       </AnimatePresence>
 
-      {/* Vignette gradient for legibility */}
-      <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/50 via-transparent to-black/10" />
 
       {/* Video badge */}
       {current.type === 'video' && (
@@ -109,52 +103,54 @@ export default function MediaCarousel({
       {/* Arrows */}
       {showArrows && total > 1 && (
         <>
-          <button
+          <Button
+            variant="ghost"
+            size="icon"
             type="button"
             onClick={(e) => { e.preventDefault(); e.stopPropagation(); go(-1); }}
             aria-label="Previous"
-            className="absolute left-2 top-1/2 -translate-y-1/2 p-1.5 rounded-full bg-background/50 backdrop-blur-md border border-border/50 text-foreground opacity-0 group-hover/carousel:opacity-100 transition-opacity hover:bg-primary hover:text-primary-foreground"
+            className="absolute left-2 top-1/2 -translate-y-1/2 h-8 w-8 p-1.5 rounded-full bg-background/50 backdrop-blur-md border border-border/50 text-foreground opacity-100 sm:opacity-0 sm:group-hover/carousel:opacity-100 focus-visible:opacity-100 transition-opacity hover:bg-primary hover:text-primary-foreground"
           >
             <ChevronLeft className="w-4 h-4" />
-          </button>
-          <button
+          </Button>
+          <Button
+            variant="ghost"
+            size="icon"
             type="button"
             onClick={(e) => { e.preventDefault(); e.stopPropagation(); go(1); }}
             aria-label="Next"
-            className="absolute right-2 top-1/2 -translate-y-1/2 p-1.5 rounded-full bg-background/50 backdrop-blur-md border border-border/50 text-foreground opacity-0 group-hover/carousel:opacity-100 transition-opacity hover:bg-primary hover:text-primary-foreground"
+            className="absolute right-2 top-1/2 -translate-y-1/2 h-8 w-8 p-1.5 rounded-full bg-background/50 backdrop-blur-md border border-border/50 text-foreground opacity-100 sm:opacity-0 sm:group-hover/carousel:opacity-100 focus-visible:opacity-100 transition-opacity hover:bg-primary hover:text-primary-foreground"
           >
             <ChevronRight className="w-4 h-4" />
-          </button>
+          </Button>
         </>
-      )}
-
-      {/* Dots */}
-      {total > 1 && (
-        <div className="absolute bottom-2 left-1/2 -translate-x-1/2 flex items-center gap-1.5">
-          {items.map((_, i) => (
-            <button
-              key={i}
-              type="button"
-              onClick={(e) => { e.preventDefault(); e.stopPropagation(); setIndex(i); }}
-              aria-label={`Go to slide ${i + 1}`}
-              className={`h-1.5 rounded-full transition-all ${
-                i === index ? 'w-6 bg-primary' : 'w-1.5 bg-foreground/40 hover:bg-foreground/70'
-              }`}
-            />
-          ))}
-        </div>
       )}
 
       {/* Counter */}
       {total > 1 && (
-        <div className="absolute top-3 right-3 px-2 py-0.5 rounded-md bg-background/50 backdrop-blur-md border border-border/50 text-[10px] font-heading font-semibold text-foreground">
-          {index + 1} / {total}
+        <div className="absolute bottom-3 right-3 px-2 py-0.5 rounded-md bg-background/50 backdrop-blur-md border border-border/50 text-[10px] font-heading font-semibold text-foreground">
+          {safeIndex + 1} / {total}
         </div>
       )}
 
-      {/* Thumbnails */}
+    </div>
       {showThumbnails && total > 1 && (
-        <div className="absolute -bottom-20 left-0 right-0" />
+        <div className="mt-3 flex gap-2 overflow-x-auto pb-2" aria-label="Vehicle gallery thumbnails">
+          {items.map((item, i) => (
+            <Button
+              key={`${item.src}-${i}`}
+              variant="outline"
+              aria-label={`View ${item.type === 'video' ? 'video' : 'photo'} ${i + 1}`}
+              aria-pressed={i === safeIndex}
+              onClick={() => { setIndex(i); setIsHover(true); }}
+              className={`h-16 w-20 shrink-0 overflow-hidden rounded-md p-0 ${i === safeIndex ? 'border-primary ring-1 ring-primary' : 'border-border opacity-70 hover:opacity-100'}`}
+            >
+              {item.type === 'image' ? (
+                <img src={item.src} alt="" loading="lazy" className="h-full w-full object-contain bg-background" />
+              ) : <Play className="text-primary" />}
+            </Button>
+          ))}
+        </div>
       )}
     </div>
   );
@@ -162,7 +158,7 @@ export default function MediaCarousel({
 
 export function buildMediaItems(images: string[] = [], videos: string[] = []): MediaItem[] {
   return [
-    ...videos.map(src => ({ type: 'video' as const, src })),
     ...images.map(src => ({ type: 'image' as const, src })),
+    ...videos.map(src => ({ type: 'video' as const, src, poster: images[0] })),
   ];
 }

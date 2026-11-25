@@ -1,3 +1,13 @@
+import audiBmw from '@/assets/vehicles/audi-bmw.webp.asset.json';
+import vivaFront from '@/assets/vehicles/viva-front.webp.asset.json';
+import vivaRear from '@/assets/vehicles/viva-rear.webp.asset.json';
+import vivaRight from '@/assets/vehicles/viva-side-right.webp.asset.json';
+import vivaLeft from '@/assets/vehicles/viva-side-left.webp.asset.json';
+import vivaDriver from '@/assets/vehicles/viva-driver-interior.webp.asset.json';
+import vivaPassenger from '@/assets/vehicles/viva-passenger-interior.webp.asset.json';
+import vivaRearRight from '@/assets/vehicles/viva-rear-seats-right.webp.asset.json';
+import vivaRearLeft from '@/assets/vehicles/viva-rear-seats-left.webp.asset.json';
+
 export interface Vehicle {
   id: string;
   slug: string;
@@ -74,14 +84,14 @@ export const vehicles: Vehicle[] = [
     description: 'Compact and economical hatchback offering low running costs and practical everyday usability. The Vauxhall Viva SE comes equipped with air conditioning, electric windows, and Bluetooth connectivity. An ideal choice for budget-conscious drivers seeking quality.',
     price: 3495,
     images: [
-      '/vehicles/vauxhall-viva/front.jpg',
-      '/vehicles/vauxhall-viva/side-right.jpg',
-      '/vehicles/vauxhall-viva/rear.jpg',
-      '/vehicles/vauxhall-viva/side-left.jpg',
-      '/vehicles/vauxhall-viva/cockpit.jpg',
-      '/vehicles/vauxhall-viva/interior-front.jpg',
-      '/vehicles/vauxhall-viva/interior-rear.jpg',
-      '/vehicles/vauxhall-viva/cabin-rear-view.jpg',
+      vivaRight.url,
+      vivaLeft.url,
+      vivaFront.url,
+      vivaRear.url,
+      vivaDriver.url,
+      vivaPassenger.url,
+      vivaRearRight.url,
+      vivaRearLeft.url,
     ],
     status: 'available',
     badges: ['Low Mileage', 'Fully Inspected'],
@@ -102,7 +112,7 @@ export const vehicles: Vehicle[] = [
     condition: 'Runs and drives',
     description: 'Stylish Audi Sportback delivering comfort, performance and premium design. Features include leather interior, satellite navigation, heated seats, and the renowned Audi MMI infotainment system. A premium driving experience at an accessible price point.',
     price: 6995,
-    images: [],
+    images: [audiBmw.url],
     status: 'available',
     badges: ['Premium Spec'],
     financeFrom: 149,
@@ -122,7 +132,7 @@ export const vehicles: Vehicle[] = [
     condition: 'Runs and drives',
     description: 'Sporty BMW 4 Series M Sport offering dynamic handling and refined performance. M Sport package includes sports suspension, M Sport steering wheel, and aerodynamic body styling. A head-turning coupe that delivers both style and substance.',
     price: 8995,
-    images: [],
+    images: [audiBmw.url],
     status: 'available',
     badges: ['Premium Spec', 'Fully Inspected'],
     financeFrom: 189,

@@ -48,6 +48,7 @@ export default function VehicleCard({ vehicle, index = 0, featured = false }: Ve
                   aspect={featured ? 'aspect-[16/9]' : 'aspect-[16/10]'}
                   intervalMs={featured ? 3200 : 4000}
                   rounded="rounded-none"
+                  fit="contain"
                 />
               );
             })()}
@@ -85,8 +86,8 @@ export default function VehicleCard({ vehicle, index = 0, featured = false }: Ve
 
           {/* Info */}
           <div className="p-4">
-            <div className="flex items-start justify-between mb-3">
-              <div>
+            <div className="flex flex-wrap items-start justify-between gap-2 mb-3">
+              <div className="min-w-0 flex-1">
                 <h3 className={`font-heading font-bold text-foreground group-hover:text-primary transition-colors ${featured ? 'text-lg' : ''}`}>
                   {vehicle.name}
                 </h3>
@@ -104,7 +105,7 @@ export default function VehicleCard({ vehicle, index = 0, featured = false }: Ve
               </div>
             </div>
 
-            <div className="flex items-center gap-4 text-xs text-muted-foreground">
+            <div className="flex flex-wrap items-center gap-x-4 gap-y-2 text-xs text-muted-foreground">
               <span className="flex items-center gap-1">
                 <Calendar className="w-3.5 h-3.5" /> {vehicle.year}
               </span>
