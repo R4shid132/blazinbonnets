@@ -30,13 +30,13 @@ export default function Navbar() {
   return (
     <nav className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${scrolled ? 'bg-background/70 backdrop-blur-xl shadow-luxury border-b border-border/50' : 'bg-transparent'}`}>
       <div className="container mx-auto px-4 flex items-center justify-between h-16 md:h-20">
-        <Link to="/" className="flex items-center gap-2 md:gap-3 group">
+        <Link to="/" className="flex items-center gap-2 md:gap-3 group min-w-0">
           <img
             src={logo}
             alt="Blazin Bonnets LTD logo"
             className="w-10 h-10 md:w-12 md:h-12 rounded-full object-cover ring-2 ring-accent/50 shadow-luxury group-hover:ring-primary/60 transition-all"
           />
-          <span className="text-xl md:text-2xl font-heading font-bold tracking-tight">
+          <span className="text-base sm:text-xl md:text-2xl font-heading font-bold tracking-tight whitespace-nowrap">
             <span className="text-primary">BLAZIN</span>{' '}
             <span className="text-gradient-gold">BONNETS</span>
           </span>
@@ -57,7 +57,7 @@ export default function Navbar() {
         </div>
 
         <div className="hidden lg:flex items-center gap-3">
-          <Link to="/cars" className="relative p-2 text-muted-foreground hover:text-primary transition-colors">
+          <Link to="/cars?saved=1" aria-label={`Saved cars (${garageCount})`} className="relative p-2 text-muted-foreground hover:text-primary transition-colors">
             <Heart className="w-5 h-5" />
             {garageCount > 0 && (
               <span className="absolute -top-0.5 -right-0.5 w-4 h-4 bg-primary text-primary-foreground text-[10px] font-bold rounded-full flex items-center justify-center">
@@ -79,7 +79,7 @@ export default function Navbar() {
           </a>
         </div>
 
-        <button onClick={() => setIsOpen(!isOpen)} className="lg:hidden text-foreground p-2">
+        <button aria-label={isOpen ? "Close navigation" : "Open navigation"} aria-expanded={isOpen} onClick={() => setIsOpen(!isOpen)} className="lg:hidden text-foreground p-2">
           {isOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
         </button>
       </div>

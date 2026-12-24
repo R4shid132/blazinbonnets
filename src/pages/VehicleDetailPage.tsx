@@ -1,15 +1,13 @@
-import { useState } from 'react';
 import { useParams, Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
-import { Calendar, Gauge, Fuel, Cog, FileText, Shield, Phone, MessageCircle, ArrowLeft, Sparkles } from 'lucide-react';
+import { Calendar, Gauge, Fuel, Cog, FileText, Shield, Phone, MessageCircle, ArrowLeft } from 'lucide-react';
 import { vehicles } from '@/data/vehicles';
-import UnlockOfferModal from '@/components/UnlockOfferModal';
+import { enquiryPath, whatsappLink } from '@/lib/vehicle-enquiry';
 import MediaCarousel, { buildMediaItems } from '@/components/MediaCarousel';
 
 export default function VehicleDetailPage() {
   const { slug } = useParams();
   const vehicle = vehicles.find(v => v.slug === slug);
-  const [offerOpen, setOfferOpen] = useState(false);
 
   if (!vehicle) {
     return (
@@ -26,14 +24,13 @@ export default function VehicleDetailPage() {
 
   const details = [
     { icon: Calendar, label: 'Year', value: vehicle.year },
-    { icon: Gauge, label: 'Mileage', value: `${vehicle.mileage.toLocaleString()} miles` },
+    { icon: Gauge, label: 'Recorded miles', value: `${vehicle.mileage.toLocaleString()} miles` },
     { icon: Fuel, label: 'Fuel', value: vehicle.fuelType },
     { icon: Cog, label: 'Transmission', value: vehicle.transmission },
     { icon: FileText, label: 'Registration', value: vehicle.registration },
     { icon: Shield, label: 'Condition', value: vehicle.condition },
   ];
 
-  const whatsappMsg = encodeURIComponent(`Hi, I'm interested in the ${vehicle.name} (${vehicle.registration}).`);
 
   return (
     <div className="min-h-screen pt-20 md:pt-24">
@@ -65,7 +62,7 @@ export default function VehicleDetailPage() {
                       items={media}
                       alt={vehicle.name}
                       aspect="aspect-[16/9]"
-                      intervalMs={4500}
+                      autoPlay={false}
                       fit="contain"
                       showThumbnails
                     />
@@ -88,12 +85,7 @@ export default function VehicleDetailPage() {
                 </div>
                 <div className="text-right space-y-2">
                   <p className="text-3xl font-heading font-bold text-primary">£{vehicle.price.toLocaleString()}</p>
-                  <button
-                    onClick={() => setOfferOpen(true)}
-                    className="flex items-center gap-1.5 px-3 py-1.5 text-xs font-heading font-semibold bg-accent/20 text-accent border border-accent/30 rounded-md hover:bg-accent hover:text-accent-foreground transition-all"
-                  >
-                    <Sparkles className="w-3.5 h-3.5" /> Unlock Exclusive Offer
-                  </button>
+                  <p className="text-xs text-muted-foreground">Guide price · confirm with us</p>
                 </div>
               </div>
 
@@ -108,20 +100,21 @@ export default function VehicleDetailPage() {
                     <p className="text-sm font-heading font-semibold text-foreground">{d.value}</p>
                   </div>
                 ))}
-                {vehicle.motExpiry && (
+                {(
                   <div className="gradient-card rounded-lg border border-border p-3">
                     <div className="flex items-center gap-2 mb-1">
                       <Shield className="w-4 h-4 text-accent" />
-                      <span className="text-xs text-muted-foreground">MOT Expiry</span>
+                      <span className="text-xs text-muted-foreground">Recorded MOT expiry</span>
                     </div>
-                    <p className="text-sm font-heading font-semibold text-foreground">{vehicle.motExpiry}</p>
+                    <p className="text-sm font-heading font-semibold text-foreground">{vehicle.motExpiry ?? 'Not confirmed'}</p>
                   </div>
                 )}
               </div>
 
               {/* Description */}
               <div>
-                <h2 className="text-lg font-heading font-bold text-foreground mb-3">Vehicle Description</h2>
+                <h2 className="text-lg font-heading font-bold text-foreground mb-3">About this vehicle</h2>
+                <p className="text-sm p-3 rounded-xl border border-border bg-card mb-3">Confirm current mileage, MOT, preparation and availability before travelling. <a className="text-accent underline" href="https://www.gov.uk/check-mot-history" target="_blank" rel="noopener noreferrer">Check official MOT history</a>.</p>
                 <p className="text-secondary-foreground leading-relaxed">{vehicle.description}</p>
               </div>
             </motion.div>
@@ -131,7 +124,7 @@ export default function VehicleDetailPage() {
           <div className="space-y-5">
             <div className="gradient-card rounded-lg border border-border p-5 space-y-3 lg:sticky lg:top-24">
               <a
-                href={`https://wa.me/447436624578?text=${whatsappMsg}`}
+                href={whatsappLink(vehicle)}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="flex items-center justify-center gap-2 w-full py-3 bg-green-600 text-white font-heading font-semibold rounded-md hover:bg-green-700 transition-all"
@@ -145,16 +138,15 @@ export default function VehicleDetailPage() {
                 <Phone className="w-4 h-4" /> Call Dealer
               </a>
               <Link
-                to="/contact"
+                to={enquiryPath(vehicle)}
                 className="flex items-center justify-center gap-2 w-full py-3 border border-border text-secondary-foreground font-heading font-semibold rounded-md hover:border-primary hover:text-primary transition-all"
               >
-                Book Viewing
+                Request viewing
               </Link>
             </div>
           </div>
         </div>
       </div>
-      <UnlockOfferModal vehicleName={vehicle.name} isOpen={offerOpen} onClose={() => setOfferOpen(false)} />
     </div>
   );
 }

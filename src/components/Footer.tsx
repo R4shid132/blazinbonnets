@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom';
-import { Phone, Mail, MapPin } from 'lucide-react';
+import { Phone, MapPin } from 'lucide-react';
 import logo from '@/assets/blazin-bonnets-logo.jpeg';
 
 export default function Footer() {
@@ -16,7 +16,7 @@ export default function Footer() {
               </h3>
             </Link>
             <p className="text-muted-foreground text-sm leading-relaxed">
-              Quality inspected vehicles at competitive prices. Independent used car dealer serving Walsall, West Midlands and beyond.
+              Independent used-car dealer serving Walsall and the West Midlands. Ask us to confirm current vehicle details and viewing availability.
             </p>
           </div>
 
@@ -42,12 +42,10 @@ export default function Footer() {
               <a href="tel:+447436624578" className="flex items-center gap-2 hover:text-primary transition-colors">
                 <Phone className="w-4 h-4 text-primary" /> 07436 624 578
               </a>
-              <a href="mailto:admin@blazinbonnets.co.uk" className="flex items-center gap-2 hover:text-primary transition-colors">
-                <Mail className="w-4 h-4 text-primary" /> admin@blazinbonnets.co.uk
-              </a>
+
               <div className="flex items-start gap-2">
                 <MapPin className="w-4 h-4 text-primary mt-0.5" />
-                <span>76 Lord Street, Walsall, WS1 4DP</span>
+                <span>Registered office: 76 Lord Street, Walsall, WS1 4DP (not a walk-in viewing venue)</span>
               </div>
             </div>
           </div>
@@ -66,7 +64,7 @@ export default function Footer() {
             © {new Date().getFullYear()} Blazin Bonnets LTD. All rights reserved.
           </p>
           <p className="text-xs text-muted-foreground">
-            Used car dealer in Walsall, West Midlands
+            Registered in England and Wales · Company no. 16830733
           </p>
         </div>
       </div>

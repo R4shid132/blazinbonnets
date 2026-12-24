@@ -34,6 +34,7 @@ export default function MediaCarousel({
 }: MediaCarouselProps) {
   const [index, setIndex] = useState(0);
   const [isHover, setIsHover] = useState(false);
+  const [paused, setPaused] = useState(false);
   const timer = useRef<number | null>(null);
 
   const reducedMotion = useReducedMotion();
@@ -42,18 +43,18 @@ export default function MediaCarousel({
   const current = items[safeIndex];
 
   useEffect(() => {
-    if (!autoPlay || reducedMotion || total <= 1 || isHover || current?.type === 'video') return;
+    if (!autoPlay || paused || reducedMotion || total <= 1 || isHover || current?.type === 'video') return;
     timer.current = window.setTimeout(() => {
       setIndex(i => (i + 1) % total);
     }, intervalMs);
     return () => {
       if (timer.current) window.clearTimeout(timer.current);
     };
-  }, [index, autoPlay, total, isHover, intervalMs, current, reducedMotion]);
+  }, [index, autoPlay, paused, total, isHover, intervalMs, current, reducedMotion]);
 
   if (!current) return null;
 
-  const go = (dir: number) => setIndex(i => (i + dir + total) % total);
+  const go = (dir: number) => { setPaused(true); setIndex(i => (i + dir + total) % total); };
 
   return (
     <div className="w-full min-w-0">
@@ -61,6 +62,7 @@ export default function MediaCarousel({
       className={`relative ${aspect} w-full overflow-hidden ${rounded} bg-background group/carousel`}
       onMouseEnter={() => setIsHover(true)}
       onMouseLeave={() => setIsHover(false)}
+      onFocusCapture={() => setPaused(true)}
     >
       <AnimatePresence mode="wait">
         <motion.div
@@ -108,8 +110,8 @@ export default function MediaCarousel({
             size="icon"
             type="button"
             onClick={(e) => { e.preventDefault(); e.stopPropagation(); go(-1); }}
-            aria-label="Previous"
-            className="absolute left-2 top-1/2 -translate-y-1/2 h-8 w-8 p-1.5 rounded-full bg-background/50 backdrop-blur-md border border-border/50 text-foreground opacity-100 sm:opacity-0 sm:group-hover/carousel:opacity-100 focus-visible:opacity-100 transition-opacity hover:bg-primary hover:text-primary-foreground"
+            aria-label="Previous gallery item"
+            className="absolute left-2 top-1/2 -translate-y-1/2 h-11 w-11 p-2 rounded-full bg-background/50 backdrop-blur-md border border-border/50 text-foreground opacity-100 transition-opacity hover:bg-primary hover:text-primary-foreground"
           >
             <ChevronLeft className="w-4 h-4" />
           </Button>
@@ -118,8 +120,8 @@ export default function MediaCarousel({
             size="icon"
             type="button"
             onClick={(e) => { e.preventDefault(); e.stopPropagation(); go(1); }}
-            aria-label="Next"
-            className="absolute right-2 top-1/2 -translate-y-1/2 h-8 w-8 p-1.5 rounded-full bg-background/50 backdrop-blur-md border border-border/50 text-foreground opacity-100 sm:opacity-0 sm:group-hover/carousel:opacity-100 focus-visible:opacity-100 transition-opacity hover:bg-primary hover:text-primary-foreground"
+            aria-label="Next gallery item"
+            className="absolute right-2 top-1/2 -translate-y-1/2 h-11 w-11 p-2 rounded-full bg-background/50 backdrop-blur-md border border-border/50 text-foreground opacity-100 transition-opacity hover:bg-primary hover:text-primary-foreground"
           >
             <ChevronRight className="w-4 h-4" />
           </Button>
@@ -142,7 +144,7 @@ export default function MediaCarousel({
               variant="outline"
               aria-label={`View ${item.type === 'video' ? 'video' : 'photo'} ${i + 1}`}
               aria-pressed={i === safeIndex}
-              onClick={() => { setIndex(i); setIsHover(true); }}
+              onClick={() => { setIndex(i); setPaused(true); }}
               className={`h-16 w-20 shrink-0 overflow-hidden rounded-md p-0 ${i === safeIndex ? 'border-primary ring-1 ring-primary' : 'border-border opacity-70 hover:opacity-100'}`}
             >
               {item.type === 'image' ? (

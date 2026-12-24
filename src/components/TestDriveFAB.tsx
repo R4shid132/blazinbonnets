@@ -34,8 +34,8 @@ export default function TestDriveFAB() {
       toast.success('Booking request sent. We\'ll confirm your slot shortly.');
       setOpen(false);
       setForm({ name: '', phone: '', vehicle: '', when: '' });
-    } catch (err: any) {
-      toast.error(err.message ?? 'Something went wrong');
+    } catch (err: unknown) {
+      toast.error(err instanceof Error ? err.message : 'Something went wrong');
     } finally {
       setLoading(false);
     }

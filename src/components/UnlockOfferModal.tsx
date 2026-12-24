@@ -30,8 +30,8 @@ export default function UnlockOfferModal({ vehicleName, vehicleId, isOpen, onClo
         source: 'unlock_offer_modal',
       });
       setSubmitted(true);
-    } catch (err: any) {
-      toast.error(err.message ?? 'Something went wrong');
+    } catch (err: unknown) {
+      toast.error(err instanceof Error ? err.message : 'Something went wrong');
     } finally {
       setLoading(false);
     }

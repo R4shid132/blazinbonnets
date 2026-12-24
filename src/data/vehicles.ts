@@ -27,7 +27,6 @@ export interface Vehicle {
   images: string[];
   status: 'available' | 'reserved' | 'sold';
   badges: string[];
-  financeFrom?: number;
   videos?: string[];
 }
 
@@ -44,9 +43,9 @@ export const vehicles: Vehicle[] = [
     fuelType: 'Petrol',
     transmission: 'Manual',
     bodyType: 'Hatchback',
-    condition: 'Runs and drives',
+    condition: 'Current condition and availability to be confirmed',
     motExpiry: 'January 2027',
-    description: 'Reliable and economical Hyundai i10 ideal for city driving with excellent fuel efficiency. Perfect first car or daily runabout with low insurance costs and proven reliability. Well-maintained example with full service history available.',
+    description: 'A compact Hyundai i10 petrol manual hatchback. Browse the actual vehicle gallery and ask us for its current mileage, MOT status, condition and availability before arranging a viewing.',
     price: 3995,
     images: [
       '/vehicles/hyundai-i10/front.jpg',
@@ -63,8 +62,7 @@ export const vehicles: Vehicle[] = [
       '/vehicles/hyundai-i10/bonnet-open.jpg',
     ],
     status: 'available',
-    badges: ['Fully Inspected'],
-    financeFrom: 89,
+    badges: ['Petrol', 'Manual'],
     videos: ['/vehicles/hyundai-i10/showcase.mp4'],
   },
   {
@@ -79,9 +77,9 @@ export const vehicles: Vehicle[] = [
     fuelType: 'Petrol',
     transmission: 'Manual',
     bodyType: 'Hatchback',
-    condition: 'Runs and drives',
+    condition: 'Current condition and availability to be confirmed',
     motExpiry: 'March 2026',
-    description: 'Compact and economical hatchback offering low running costs and practical everyday usability. The Vauxhall Viva SE comes equipped with air conditioning, electric windows, and Bluetooth connectivity. An ideal choice for budget-conscious drivers seeking quality.',
+    description: 'A Vauxhall Viva SE petrol manual hatchback. Browse the vehicle photos; please ask us to confirm the current MOT, mileage and condition before arranging a viewing.',
     price: 3495,
     images: [
       vivaRight.url,
@@ -94,8 +92,7 @@ export const vehicles: Vehicle[] = [
       vivaRearLeft.url,
     ],
     status: 'available',
-    badges: ['Low Mileage', 'Fully Inspected'],
-    financeFrom: 79,
+    badges: ['Petrol', 'Manual'],
   },
   {
     id: '3',
@@ -109,13 +106,12 @@ export const vehicles: Vehicle[] = [
     fuelType: 'Diesel',
     transmission: 'Automatic',
     bodyType: 'Sportback',
-    condition: 'Runs and drives',
-    description: 'Stylish Audi Sportback delivering comfort, performance and premium design. Features include leather interior, satellite navigation, heated seats, and the renowned Audi MMI infotainment system. A premium driving experience at an accessible price point.',
+    condition: 'Preparation and roadworthiness to be confirmed',
+    description: 'Audi A5 Sportback diesel automatic. Contact us to discuss preparation, current condition, MOT and availability. A viewing or test drive is not guaranteed until these are confirmed.',
     price: 6995,
     images: [audiBmw.url],
     status: 'available',
-    badges: ['Premium Spec'],
-    financeFrom: 149,
+    badges: ['Preparation to confirm'],
   },
   {
     id: '4',
@@ -128,14 +124,13 @@ export const vehicles: Vehicle[] = [
     registration: 'WF14 EVH',
     fuelType: 'Diesel',
     transmission: 'Automatic',
-    bodyType: 'Coupe',
-    condition: 'Runs and drives',
-    description: 'Sporty BMW 4 Series M Sport offering dynamic handling and refined performance. M Sport package includes sports suspension, M Sport steering wheel, and aerodynamic body styling. A head-turning coupe that delivers both style and substance.',
+    bodyType: 'Convertible',
+    condition: 'Preparation and roadworthiness to be confirmed',
+    description: 'BMW 420D M Sport convertible. Contact us to confirm preparation, current condition, specification and MOT before arranging a viewing.',
     price: 8995,
     images: [audiBmw.url],
     status: 'available',
-    badges: ['Premium Spec', 'Fully Inspected'],
-    financeFrom: 189,
+    badges: ['Preparation to confirm'],
   },
 ];
 

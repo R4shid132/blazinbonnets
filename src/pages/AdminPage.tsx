@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useCallback, useEffect, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import { LogOut, Phone, Mail, MessageSquare, Trash2, RefreshCw } from 'lucide-react';
@@ -27,7 +27,7 @@ export default function AdminPage() {
   const [leads, setLeads] = useState<Lead[]>([]);
   const [filter, setFilter] = useState<string>('all');
 
-  const load = async () => {
+  const load = useCallback(async () => {
     setLoading(true);
     const { data: sess } = await supabase.auth.getSession();
     if (!sess.session) { navigate('/auth', { replace: true }); return; }
@@ -49,20 +49,22 @@ export default function AdminPage() {
       else setLeads((data ?? []) as Lead[]);
     }
     setLoading(false);
-  };
+  }, [navigate]);
 
-  useEffect(() => { load(); }, []);
+  useEffect(() => { void load(); }, [load]);
 
   const updateStatus = async (id: string, status: string) => {
-    const { error } = await supabase.from('leads').update({ status: status as any }).eq('id', id);
-    if (error) return toast.error(error.message);
-    setLeads(prev => prev.map(l => l.id === id ? { ...l, status } : l));
+    const nextStatus = STATUSES.find(value => value === status);
+    if (!nextStatus) return;
+    const { data, error } = await supabase.from('leads').update({ status: nextStatus }).eq('id', id).select('id,status').maybeSingle();
+    if (error || !data) return toast.error('The status was not saved. Refresh and try again.');
+    setLeads(prev => prev.map(l => l.id === id ? { ...l, status: data.status } : l));
   };
 
   const remove = async (id: string) => {
     if (!confirm('Delete this lead?')) return;
-    const { error } = await supabase.from('leads').delete().eq('id', id);
-    if (error) return toast.error(error.message);
+    const { data, error } = await supabase.from('leads').delete().eq('id', id).select('id').maybeSingle();
+    if (error || !data) return toast.error('The lead was not deleted. Refresh and try again.');
     setLeads(prev => prev.filter(l => l.id !== id));
   };
 

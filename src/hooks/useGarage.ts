@@ -1,47 +1,40 @@
-import { useState, useEffect, useCallback } from 'react';
+import { useCallback, useSyncExternalStore } from 'react';
 
 const STORAGE_KEY = 'blazin-bonnets-garage';
+const EVENT = 'garage-updated';
+let fallback = '[]';
 
-function getStoredIds(): string[] {
+function getSnapshot(): string {
+  try { return localStorage.getItem(STORAGE_KEY) ?? fallback; }
+  catch { return fallback; }
+}
+
+function readIds(raw: string): string[] {
   try {
-    const raw = localStorage.getItem(STORAGE_KEY);
-    return raw ? JSON.parse(raw) : [];
-  } catch {
-    return [];
-  }
+    const parsed: unknown = JSON.parse(raw);
+    return Array.isArray(parsed) ? [...new Set(parsed.filter((id): id is string => typeof id === 'string'))] : [];
+  } catch { return []; }
+}
+
+function subscribe(callback: () => void) {
+  window.addEventListener(EVENT, callback);
+  window.addEventListener('storage', callback);
+  return () => {
+    window.removeEventListener(EVENT, callback);
+    window.removeEventListener('storage', callback);
+  };
 }
 
 export function useGarage() {
-  const [savedIds, setSavedIds] = useState<string[]>(getStoredIds);
-
-  useEffect(() => {
-    localStorage.setItem(STORAGE_KEY, JSON.stringify(savedIds));
-    window.dispatchEvent(new Event('garage-updated'));
-  }, [savedIds]);
-
+  const snapshot = useSyncExternalStore(subscribe, getSnapshot, () => '[]');
+  const savedIds = readIds(snapshot);
   const toggle = useCallback((id: string) => {
-    setSavedIds(prev =>
-      prev.includes(id) ? prev.filter(x => x !== id) : [...prev, id]
-    );
+    const previous = readIds(getSnapshot());
+    fallback = JSON.stringify(previous.includes(id) ? previous.filter(value => value !== id) : [...previous, id]);
+    try { localStorage.setItem(STORAGE_KEY, fallback); } catch { /* in-memory fallback */ }
+    window.dispatchEvent(new Event(EVENT));
   }, []);
-
-  const isSaved = useCallback((id: string) => savedIds.includes(id), [savedIds]);
-
-  return { savedIds, toggle, isSaved, count: savedIds.length };
+  return { savedIds, toggle, isSaved: (id: string) => savedIds.includes(id), count: savedIds.length };
 }
 
-export function useGarageCount() {
-  const [count, setCount] = useState(() => getStoredIds().length);
-
-  useEffect(() => {
-    const handler = () => setCount(getStoredIds().length);
-    window.addEventListener('garage-updated', handler);
-    window.addEventListener('storage', handler);
-    return () => {
-      window.removeEventListener('garage-updated', handler);
-      window.removeEventListener('storage', handler);
-    };
-  }, []);
-
-  return count;
-}
+export function useGarageCount() { return useGarage().count; }

@@ -1,0 +1,20 @@
+# Buyer experience review, 24 December 2026
+
+This is a review branch of the existing site, not a published release. It keeps the verified logo and uploaded vehicle media. No live database migration, lead submission, message, payment or subscription change is part of this branch.
+
+## What changed
+- Mobile-first homepage and inventory with a direct, car-specific path to the enquiry form and WhatsApp.
+- Removed public unverified monthly finance, blanket inspection and readiness claims. Prices and recorded mileage are not refreshed valuations. Confirm seller, condition, exact mileage, MOT, availability and asking price before advertising each listing.
+- Distinguish legal registered office from viewing appointment location.
+- Native email/telephone inputs, input labels and mobile keyboard clearance. Reduced-motion support; user-controlled gallery. Route-split backend/admin chunks.
+- Client-side input validation and explicit database acknowledgement for admin status/deletion. Existing RLS policies are unchanged.
+
+## Release gates
+1. Review actual vehicle facts and owner-approved viewing location/contact channels; do not imply finance, warranty or stock status without evidence. Check online company disclosures and any required privacy/cookie notices. The site contact data and analytics configuration need owner verification.
+2. Verify customer-facing and admin-only flows in a safe preview/test environment. Use a controlled synthetic enquiry with explicit approval and ensure the operator sees it, including vehicle ID; remove controlled test data afterward only if authorised. Do not send a customer message or test a real payment.
+3. Verify native Android keyboard/tap, dismissal and preserved form text on a real device. Check responsive photos and cards, mobile overflow, navigation, accessibility, focus, and page load. The component tests are not a substitute for device verification.
+4. Make a separate controlled backup and verify row-level policies and abuse controls on the target backend before applying database or role changes. The existing migrations allow public insert subject to basic checks; they are not proof of deployed permissions.
+5. Review preview, then publish only on an explicit owner release decision. Git main and original Lovable version remain the rollback reference.
+
+## Build notes
+The existing npm lockfile does not match package.json. The local test install used npm without rewriting lockfiles; do not treat this as a reproducible clean install. Verify the Lovable/Bun lock build in preview before publishing. Sources: Companies House trading disclosures (gov.uk/running-a-limited-company/signs-stationery-and-promotional-material); FCA motor dealer guidance (fca.org.uk/firms/authorisation/consumer-credit-brokers/motor-dealers); gov.uk/check-mot-history. This is not legal certification.

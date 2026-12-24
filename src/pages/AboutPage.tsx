@@ -2,10 +2,10 @@ import { motion } from 'framer-motion';
 import { Shield, CheckCircle, Eye, Users, Calendar } from 'lucide-react';
 
 const values = [
-  { icon: Eye, title: 'Carefully Sourced', desc: 'We hand-pick every vehicle from trusted sources, ensuring only quality stock is offered for sale.' },
-  { icon: Shield, title: 'Quality Inspected', desc: 'Every car undergoes a thorough mechanical and cosmetic inspection before being listed.' },
-  { icon: Users, title: 'Honest Descriptions', desc: 'No pressure, no hidden surprises. What you see is what you get — transparent and straightforward.' },
-  { icon: CheckCircle, title: 'Competitive Prices', desc: 'Premium quality at affordable prices. We keep overheads low so you get the best deal.' },
+  { icon: Eye, title: 'Carefully Sourced', desc: 'Browse the recorded details and photos of our current selection.' },
+  { icon: Shield, title: 'Condition first', desc: 'Ask us to confirm current MOT status, condition and preparation before your visit.' },
+  { icon: Users, title: 'Honest Descriptions', desc: 'We aim to provide clear, accurate details and answer questions directly.' },
+  { icon: CheckCircle, title: 'Competitive Prices', desc: 'Compare guide prices, then confirm the current asking price with us.' },
   { icon: Calendar, title: 'Appointment Viewings', desc: 'All viewings are by appointment only. Call or WhatsApp us to arrange a convenient time.' },
 ];
 
@@ -16,10 +16,10 @@ export default function AboutPage() {
         <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} className="max-w-3xl mb-16">
           <p className="text-accent font-heading font-semibold text-xs tracking-widest uppercase mb-2">About Us</p>
           <h1 className="text-3xl md:text-5xl font-heading font-bold text-foreground mb-6">
-            Driven by <span className="text-primary">Quality</span>
+            Built on <span className="text-primary">Clarity</span>
           </h1>
           <p className="text-secondary-foreground leading-relaxed mb-4">
-            Blazin Bonnets LTD is a small, independent used car dealership based in Walsall, West Midlands. We carefully source vehicles, inspect them thoroughly, and describe them honestly — no gimmicks, no pressure.
+            Blazin Bonnets LTD is a small, independent used car dealership based in Walsall, West Midlands. Our aim is straightforward information and direct communication, with viewings arranged by appointment.
           </p>
           <p className="text-secondary-foreground leading-relaxed mb-4">
             Whether you're a first-time driver looking for a reliable runabout or a professional seeking an affordable premium vehicle, our handpicked selection caters to every need and budget.

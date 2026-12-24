@@ -36,8 +36,8 @@ export default function AuthPage() {
         if (error) throw error;
         toast.success('Account created. If email confirmation is on, check your inbox.');
       }
-    } catch (err: any) {
-      toast.error(err.message ?? 'Authentication failed');
+    } catch (err: unknown) {
+      toast.error(err instanceof Error ? err.message : 'Authentication failed');
     } finally {
       setLoading(false);
     }
