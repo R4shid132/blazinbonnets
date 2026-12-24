@@ -44,7 +44,7 @@ export const vehicles: Vehicle[] = [
     transmission: 'Manual',
     bodyType: 'Hatchback',
     condition: 'Current condition and availability to be confirmed',
-    motExpiry: 'January 2027',
+    motExpiry: '19 January 2027',
     description: 'A compact Hyundai i10 petrol manual hatchback. Browse the actual vehicle gallery and ask us for its current mileage, MOT status, condition and availability before arranging a viewing.',
     price: 3995,
     images: [
@@ -78,7 +78,7 @@ export const vehicles: Vehicle[] = [
     transmission: 'Manual',
     bodyType: 'Hatchback',
     condition: 'Current condition and availability to be confirmed',
-    motExpiry: 'March 2026',
+    motExpiry: '1 March 2026',
     description: 'A Vauxhall Viva SE petrol manual hatchback. Browse the vehicle photos; please ask us to confirm the current MOT, mileage and condition before arranging a viewing.',
     price: 3495,
     images: [
@@ -107,6 +107,7 @@ export const vehicles: Vehicle[] = [
     transmission: 'Automatic',
     bodyType: 'Sportback',
     condition: 'Preparation and roadworthiness to be confirmed',
+    motExpiry: '17 November 2025',
     description: 'Audi A5 Sportback diesel automatic. Contact us to discuss preparation, current condition, MOT and availability. A viewing or test drive is not guaranteed until these are confirmed.',
     price: 6995,
     images: [audiBmw.url],
@@ -126,6 +127,7 @@ export const vehicles: Vehicle[] = [
     transmission: 'Automatic',
     bodyType: 'Convertible',
     condition: 'Preparation and roadworthiness to be confirmed',
+    motExpiry: '5 February 2026',
     description: 'BMW 420D M Sport convertible. Contact us to confirm preparation, current condition, specification and MOT before arranging a viewing.',
     price: 8995,
     images: [audiBmw.url],
