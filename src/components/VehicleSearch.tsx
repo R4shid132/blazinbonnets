@@ -23,7 +23,7 @@ export default function VehicleSearch() {
           onChange={e => setFilters(f => ({ ...f, make: e.target.value }))}
           className="bg-muted text-foreground text-base rounded-xl px-3 min-h-12 border border-border focus:border-primary focus:outline-none font-body"
         >
-          <option value="">All Makes</option>
+          <option value="">Make</option>
           {makes.map(m => <option key={m} value={m}>{m}</option>)}
         </select>
 
@@ -33,7 +33,7 @@ export default function VehicleSearch() {
           onChange={e => setFilters(f => ({ ...f, fuelType: e.target.value }))}
           className="bg-muted text-foreground text-base rounded-xl px-3 min-h-12 border border-border focus:border-primary focus:outline-none font-body"
         >
-          <option value="">All Fuel Types</option>
+          <option value="">Fuel type</option>
           {fuelTypes.map(f => <option key={f} value={f}>{f}</option>)}
         </select>
 
@@ -43,7 +43,7 @@ export default function VehicleSearch() {
           onChange={e => setFilters(f => ({ ...f, transmission: e.target.value }))}
           className="bg-muted text-foreground text-base rounded-xl px-3 min-h-12 border border-border focus:border-primary focus:outline-none font-body"
         >
-          <option value="">All Transmissions</option>
+          <option value="">Transmission</option>
           {transmissions.map(t => <option key={t} value={t}>{t}</option>)}
         </select>
 
@@ -53,7 +53,7 @@ export default function VehicleSearch() {
           onChange={e => setFilters(f => ({ ...f, priceMax: e.target.value }))}
           className="bg-muted text-foreground text-base rounded-xl px-3 min-h-12 border border-border focus:border-primary focus:outline-none font-body"
         >
-          <option value="">Max Price</option>
+          <option value="">Max price</option>
           <option value="3000">Up to £3,000</option>
           <option value="5000">Up to £5,000</option>
           <option value="7500">Up to £7,500</option>
