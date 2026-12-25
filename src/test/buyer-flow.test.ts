@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { enquiryContext, enquiryPath, findVehicle, vehicleFromPath, whatsappLink } from '@/lib/vehicle-enquiry';
 import { leadInputSchema } from '@/lib/lead-validation';
-import { vehicles } from '@/data/vehicles';
+import { getMotEvidence, vehicles } from '@/data/vehicles';
 
 describe('car-specific conversion journey', () => {
   it.each(vehicles)('preserves $name from detail to contact and WhatsApp', vehicle => {
@@ -35,5 +35,26 @@ describe('lead validation', () => {
   });
   it.each([{ phone: '' }, { phone: 'abcdef' }, { email: 'not-email' }, { name: 'x' }, { message: 'x'.repeat(2001) }, { type: 'admin' }])('rejects invalid input %o', input => {
     expect(leadInputSchema.safeParse({ ...valid, ...input }).success).toBe(false);
+  });
+});
+
+describe('dated vehicle evidence', () => {
+  it.each(vehicles)('keeps $name evidence distinct from current odometer', vehicle => {
+    const mot = getMotEvidence(vehicle, new Date('2026-12-25T12:00:00Z'));
+    expect(mot.checked).toBe('25 Dec 2026');
+    expect(mot.expired).toBe(['3', '4'].includes(vehicle.id));
+    expect(vehicle.evidence.currentOdometerVerified).toBe(false);
+    expect(vehicle.evidence.vinVerified).toBe(false);
+    expect(vehicle.mileage).toBeGreaterThanOrEqual(vehicle.evidence.dvsa.recordedMiles);
+  });
+  it('treats the expiry day as valid and the following day as past', () => {
+    const hyundai = vehicles.find(vehicle => vehicle.id === '1')!;
+    expect(getMotEvidence(hyundai, new Date('2027-01-19T23:59:59Z')).expired).toBe(false);
+    expect(getMotEvidence(hyundai, new Date('2027-01-20T00:00:00Z')).expired).toBe(true);
+  });
+  it('uses the UK calendar date during daylight saving', () => {
+    const vehicle = { ...vehicles[0], evidence: { ...vehicles[0].evidence, dvsa: { ...vehicles[0].evidence.dvsa, expiryDate: '2027-07-01' } } };
+    expect(getMotEvidence(vehicle, new Date('2027-07-01T22:59:00Z')).expired).toBe(false);
+    expect(getMotEvidence(vehicle, new Date('2027-07-01T23:01:00Z')).expired).toBe(true);
   });
 });
