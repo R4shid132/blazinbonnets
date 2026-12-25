@@ -1,7 +1,7 @@
 import { useParams, Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import { Calendar, Gauge, Fuel, Cog, FileText, Shield, Phone, MessageCircle, ArrowLeft } from 'lucide-react';
-import { vehicles } from '@/data/vehicles';
+import { getMotEvidence, vehicles } from '@/data/vehicles';
 import { enquiryPath, whatsappLink } from '@/lib/vehicle-enquiry';
 import MediaCarousel, { buildMediaItems } from '@/components/MediaCarousel';
 
@@ -22,6 +22,7 @@ export default function VehicleDetailPage() {
     );
   }
 
+  const mot = getMotEvidence(vehicle);
   const details = [
     { icon: Calendar, label: 'Year', value: vehicle.year },
     { icon: Gauge, label: 'Recorded miles', value: `${vehicle.mileage.toLocaleString()} miles` },
@@ -104,9 +105,10 @@ export default function VehicleDetailPage() {
                   <div className="gradient-card rounded-lg border border-border p-3">
                     <div className="flex items-center gap-2 mb-1">
                       <Shield className="w-4 h-4 text-accent" />
-                      <span className="text-xs text-muted-foreground">Recorded MOT expiry</span>
+                      <span className="text-xs text-muted-foreground">{mot.label}</span>
                     </div>
                     <p className="text-sm font-heading font-semibold text-foreground">{vehicle.motExpiry ?? 'Not confirmed'}</p>
+                    <p className="mt-1 text-xs text-muted-foreground">DVSA checked {mot.checked}</p>
                   </div>
                 )}
               </div>
@@ -114,7 +116,7 @@ export default function VehicleDetailPage() {
               {/* Description */}
               <div>
                 <h2 className="text-lg font-heading font-bold text-foreground mb-3">About this vehicle</h2>
-                <p className="text-sm p-3 rounded-xl border border-border bg-card mb-3">Confirm current mileage, MOT, preparation and availability before travelling. <a className="text-accent underline" href="https://www.gov.uk/check-mot-history" target="_blank" rel="noopener noreferrer">Check official MOT history</a>.</p>
+                <p className="text-sm p-3 rounded-xl border border-border bg-card mb-3">Mileage shown is a recorded reading, not a confirmed current odometer. An MOT is not a guarantee of present roadworthiness. Confirm current condition, MOT, mileage and availability before travelling. <a className="text-accent underline" href="https://www.gov.uk/check-mot-history" target="_blank" rel="noopener noreferrer">Check official MOT history</a>.</p>
                 <p className="text-secondary-foreground leading-relaxed">{vehicle.description}</p>
               </div>
             </motion.div>
