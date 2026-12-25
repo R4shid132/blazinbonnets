@@ -18,3 +18,17 @@ This is a review branch of the existing site, not a published release. It keeps 
 
 ## Build notes
 The existing npm lockfile does not match package.json. The local test install used npm without rewriting lockfiles; do not treat this as a reproducible clean install. Verify the Lovable/Bun lock build in preview before publishing. Sources: Companies House trading disclosures (gov.uk/running-a-limited-company/signs-stationery-and-promotional-material); FCA motor dealer guidance (fca.org.uk/firms/authorisation/consumer-credit-brokers/motor-dealers); gov.uk/check-mot-history. This is not legal certification.
+
+## DVSA verification, 24 December 2026
+Official vehicle MOT history checked by registration at https://www.gov.uk/check-mot-history. This confirms MOT expiry and dated test readings, not current odometer, condition or readiness.
+
+| Vehicle | Last recorded pass | MOT expiry | Last test miles | Stock workbook miles |
+| --- | --- | --- | ---: | ---: |
+| Hyundai ET65 TVL | 20 Jan 2026 | 19 Jan 2027 | 87,669 | 87,645 |
+| Viva HG65 OFD | 9 Nov 2026 | 8 Nov 2027 | 58,393 | 57,442 |
+| Audi SH62 EXL | 9 Nov 2024 | 17 Nov 2025 (expired) | 151,452 | 156,119 |
+| BMW WF14 EVH | 6 Feb 2025 | 5 Feb 2026 (expired) | 121,474 | 131,400 |
+
+The review uses the newer test readings for Hyundai and Viva, explicitly dated and not represented as current odometer confirmation. Audi and BMW retain the later workbook readings pending physical verification. Latest Viva advisories cover front brake disc, TPMS, exhaust mounting, oil leak, rear shock misting and plate deterioration. Audi advisories include suspension bushes and oil leak; BMW rear brake disc and pad wear. Do not assert repairs have been performed. Current prices, readiness, seller ownership, odometer and availability still require confirmation.
+
+Public Google Maps lists 76 Lord Street and 24-hour access every day; the registered office is not verified as a staffed viewing location. Confirm actual arrangements before changing public hours or the pin. No published site or Business Profile changes made.
