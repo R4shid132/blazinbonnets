@@ -1,6 +1,6 @@
 import { Link } from 'react-router-dom';
 import { Fuel, Gauge, Calendar, ArrowRight, Heart, Cog } from 'lucide-react';
-import type { Vehicle } from '@/data/vehicles';
+import { getMotEvidence, type Vehicle } from '@/data/vehicles';
 import { useGarage } from '@/hooks/useGarage';
 import MediaCarousel, { buildMediaItems } from '@/components/MediaCarousel';
 
@@ -11,6 +11,7 @@ export default function VehicleCard({ vehicle, featured = false }: VehicleCardPr
   const saved = isSaved(vehicle.id);
   const media = buildMediaItems(vehicle.images, vehicle.videos);
   const path = '/cars/' + vehicle.slug;
+  const mot = getMotEvidence(vehicle);
   return (
     <article className={`h-full flex flex-col rounded-2xl border border-border bg-card overflow-hidden hover:border-accent/50 transition-colors ${featured ? 'sm:col-span-2' : ''}`}>
       <div className="relative bg-background">
@@ -24,9 +25,13 @@ export default function VehicleCard({ vehicle, featured = false }: VehicleCardPr
         <Link to={path} className="font-heading font-bold text-lg leading-tight hover:text-accent">{vehicle.name}</Link>
         <div className="flex flex-wrap gap-x-4 gap-y-2 text-sm text-muted-foreground mt-3">
           <span className="inline-flex items-center gap-1"><Calendar className="w-4 h-4" aria-hidden="true" /> {vehicle.year}</span>
-          <span className="inline-flex items-center gap-1"><Gauge className="w-4 h-4" aria-hidden="true" /> {vehicle.mileage.toLocaleString('en-GB')} mi</span>
+          <span className="inline-flex items-center gap-1"><Gauge className="w-4 h-4" aria-hidden="true" /> {vehicle.mileage.toLocaleString('en-GB')} recorded mi</span>
           <span className="inline-flex items-center gap-1"><Fuel className="w-4 h-4" aria-hidden="true" /> {vehicle.fuelType}</span>
           <span className="inline-flex items-center gap-1"><Cog className="w-4 h-4" aria-hidden="true" /> {vehicle.transmission}</span>
+        </div>
+        <div className="mt-3 rounded-lg border border-border p-2 text-xs text-muted-foreground">
+          <p className="font-semibold text-foreground">{mot.label}: {vehicle.motExpiry ?? 'Not confirmed'}</p>
+          <p className="mt-1">DVSA checked {mot.checked} · current mileage and condition to confirm</p>
         </div>
         <p className="text-xs text-muted-foreground mt-3">{vehicle.condition}</p>
         <div className="mt-auto pt-5 flex items-end justify-between gap-2">
