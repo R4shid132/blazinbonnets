@@ -183,3 +183,14 @@ export const models = [...new Set(vehicles.map(v => v.model))];
 export const fuelTypes = [...new Set(vehicles.map(v => v.fuelType))];
 export const transmissions = [...new Set(vehicles.map(v => v.transmission))];
 export const bodyTypes = [...new Set(vehicles.map(v => v.bodyType))];
+
+// Derived from the last verified DVSA observation, never a live status guarantee.
+export function getMotEvidence(vehicle: Vehicle, now = new Date()) {
+  const record = vehicle.evidence;
+  const parts = new Intl.DateTimeFormat('en-GB', { timeZone: 'Europe/London', year: 'numeric', month: '2-digit', day: '2-digit' }).formatToParts(now);
+  const part = (type: string) => parts.find(p => p.type === type)?.value ?? '';
+  const today = `${part('year')}-${part('month')}-${part('day')}`;
+  const expired = record.dvsa.expiryDate < today;
+  const checked = new Intl.DateTimeFormat('en-GB', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' }).format(new Date(record.checkedOn + 'T00:00:00Z'));
+  return { expired, checked, label: expired ? 'Recorded MOT expiry passed' : 'Recorded MOT valid until' };
+}
