@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import { ChevronLeft, ChevronRight, Play } from 'lucide-react';
+import { ChevronLeft, ChevronRight, Play, ImageOff } from 'lucide-react';
 import { motion, AnimatePresence, useReducedMotion } from 'framer-motion';
 import { Button } from '@/components/ui/button';
 
@@ -35,6 +35,8 @@ export default function MediaCarousel({
   const [index, setIndex] = useState(0);
   const [isHover, setIsHover] = useState(false);
   const [paused, setPaused] = useState(false);
+  const [failedSources, setFailedSources] = useState<Set<string>>(() => new Set());
+  const markFailed = (src: string) => setFailedSources(old => old.has(src) ? old : new Set([...old, src]));
   const timer = useRef<number | null>(null);
 
   const reducedMotion = useReducedMotion();
@@ -73,13 +75,20 @@ export default function MediaCarousel({
           transition={{ duration: reducedMotion ? 0 : 0.45, ease: [0.22, 1, 0.36, 1] }}
           className="absolute inset-0"
         >
-          {current.type === 'video' ? (
+          {failedSources.has(current.src) ? (
+            <div role="status" className="h-full w-full flex flex-col items-center justify-center gap-2 px-10 text-center text-sm text-muted-foreground">
+              <ImageOff aria-hidden="true" className="h-7 w-7" />
+              <span>{current.type === 'video' ? 'Video' : 'Photo'} temporarily unavailable</span>
+              <span className="text-xs">Ask us for current photos or details.</span>
+            </div>
+          ) : current.type === 'video' ? (
             <video
               src={current.src}
               poster={current.poster}
               controls
               playsInline
               preload="metadata"
+              onError={() => markFailed(current.src)}
               className={`relative w-full h-full ${fit === 'contain' ? 'object-contain' : 'object-cover'} bg-background`}
             />
           ) : (
@@ -88,6 +97,7 @@ export default function MediaCarousel({
               alt={`${alt} – photo ${index + 1}`}
               loading={safeIndex === 0 ? "eager" : "lazy"}
               decoding="async"
+              onError={() => markFailed(current.src)}
               className={`relative w-full h-full ${fit === 'contain' ? 'object-contain' : 'object-cover'}`}
             />
           )}
@@ -147,8 +157,8 @@ export default function MediaCarousel({
               onClick={() => { setIndex(i); setPaused(true); }}
               className={`h-16 w-20 shrink-0 overflow-hidden rounded-md p-0 ${i === safeIndex ? 'border-primary ring-1 ring-primary' : 'border-border opacity-70 hover:opacity-100'}`}
             >
-              {item.type === 'image' ? (
-                <img src={item.src} alt="" loading="lazy" className="h-full w-full object-contain bg-background" />
+              {failedSources.has(item.src) ? <ImageOff aria-hidden="true" className="text-muted-foreground" /> : item.type === 'image' ? (
+                <img src={item.src} alt="" onError={() => markFailed(item.src)} loading="lazy" className="h-full w-full object-contain bg-background" />
               ) : <Play className="text-primary" />}
             </Button>
           ))}
